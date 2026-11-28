@@ -121,7 +121,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink)}
 .hero-doll img{width:min(250px,62vw)}
 }
 /* reserva */
-section[id],#glitter,#navidad{scroll-margin-top:68px}
+section[id],#navidad{scroll-margin-top:68px}
 .reserva{background:var(--lav)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0 18px}
 .tab{border:2px solid #f2c3d3;background:#fff;border-radius:20px;padding:14px 10px;font:700 1.02rem Poppins,sans-serif;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
@@ -206,7 +206,7 @@ label small{font-weight:400;opacity:.75}
  .prices{gap:8px}.price-card{padding:10px 7px}.price-card span{font-size:.82rem}
  input,select,textarea{font-size:16px}
 }
-/* info glitter */
+/* registration information */
 .info{background:var(--soft);border:2px solid #ffc9dc;border-radius:22px;padding:20px;margin:18px 0 6px}
 .info h4{font-family:"Baloo 2",Poppins,sans-serif;font-size:1.35rem;margin-bottom:10px;color:var(--purple)}
 .info .it{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed #f4c3d3;font-size:.93rem}
@@ -260,7 +260,6 @@ footer a{color:#fff;font-weight:600}
       <div class="promo-progress" aria-live="polite"><b class="promo-count">Consultando cupos disponibles…</b><progress class="promo-meter" max="20" value="0" aria-label="Cupos inscritos para SPC Navidad"></progress><small class="promo-update">Contamos formularios recibidos, aunque el pago esté pendiente.</small></div>
       <div class="cta">
         <a class="btn btn-w btn-big" href="#navidad">¡Reservar mi cupo! 🎟️</a>
-        <a class="btn btn-o" href="#glitter">Glitter Party · 27 nov ✨</a>
       </div>
     </div>
     <div class="hero-doll"><img src="img/nav-muneca.webp" alt="Chica SPC con gorro navideño y un regalo"></div>
@@ -275,7 +274,7 @@ footer a{color:#fff;font-weight:600}
   </div>
   <div class="three">
     <a class="card" href="#plan"><div class="ico">🌴</div><h3>SPC Plan Vacacional</h3><p>Las vacaciones más esperadas: verano y diciembre. Show final, talleres, baile, juegos y amigas nuevas.</p><span class="more">Ver el plan →</span></a>
-    <a class="card v" href="#modo"><img class="lg" src="img/logo-modo.jpg" alt="Modo SPC"><h3>Modo SPC</h3><p>Talleres creativos y day camps durante el año para que la magia no pare. Empieza con Glitter Party.</p><span class="more">Ver talleres →</span></a>
+    <a class="card v" href="#modo"><img class="lg" src="img/logo-modo.jpg" alt="Modo SPC"><h3>Modo SPC</h3><p>Talleres creativos y day camps durante el año para que la magia no pare.</p><span class="more">Ver talleres →</span></a>
     <a class="card" href="#party"><div class="ico">🎀</div><h3>SPC Party</h3><p>Cumpleaños y fiestas temáticas con nuestro equipo: decoración, animación y materiales.</p><span class="more">Pedir mi fiesta →</span></a>
   </div>
   <div class="split" style="margin-top:60px">
@@ -357,15 +356,11 @@ footer a{color:#fff;font-weight:600}
   <p class="center" style="margin-top:34px;opacity:.85;font-size:.92rem">☀️ Plan Vacacional Verano: agosto a septiembre · 8:00 a 16:00 · cierre con Show Final. Las inscripciones del verano 2026 ya cerraron. ¡Prepárate para el próximo!</p>
 </div></section>
 
-<section class="reserva" id="inscripcion"><div id="navidad"></div><div id="glitter"></div><div class="wrap" style="max-width:860px">
+<section class="reserva" id="inscripcion"><div id="navidad"></div><div class="wrap" style="max-width:860px">
   <div class="center">
     <div class="kicker">Inscripciones</div>
     <h2>Reserva tu cupo 🎟️</h2>
-    <p class="lead">Elige la actividad y llena el formulario. Registraremos tu solicitud de cupo y te indicaremos cómo completar el pago. La inscripción se confirma tras verificarlo.</p>
-  </div>
-  <div class="tabs">
-    <button class="tab on" data-t="navidad" type="button" aria-controls="p-navidad" aria-pressed="true">🎄 SPC Navidad<small>17–23 dic · plan completo</small></button>
-    <button class="tab" data-t="glitter" type="button" aria-controls="p-glitter" aria-pressed="false">💎 Glitter Party<small>Vie 27 nov · taller</small></button>
+    <p class="lead">Llena el formulario para solicitar tu cupo en SPC Navidad. Te enviaremos por correo el monto confirmado y los datos de pago. La inscripción se confirma tras verificarlo.</p>
   </div>
 
   <div class="panel on" id="p-navidad">
@@ -387,7 +382,7 @@ footer a{color:#fff;font-weight:600}
       <div class="it"><span class="e">🎄</span><div><b>¿Qué es?</b><br>Vuelve la temporada navideña de SPC: un espacio para que las chicas disfruten sus vacaciones, hagan amigas y compartan experiencias juntas.</div></div>
       <div class="it"><span class="e">🎟️</span><div><b>Socias y no socias son bienvenidas</b><br>Pueden participar las socias de la Hermandad Gallega y también las que no lo son.</div></div>
       <div class="it warn"><span class="e">🪪</span><div><b>Datos para el ingreso (no socias)</b><br>Cada niña puede entrar con <b>hasta 2 representantes</b>. Al elegir <i>"No"</i> en la pregunta de socios, te pediremos nombre y cédula de quienes vayan a ingresar para registrarlos en el acceso al club.</div></div>
-      <div class="it"><span class="e">💸</span><div><b>¿Cómo se reserva?</b><br>1) Llenas el formulario y eliges cómo pagar. 2) Te confirmamos el precio según si eres socia. <span class="offer-only">Si eliges pagar en divisas, te confirmamos si te corresponde la promoción para las primeras 20 inscritas.</span> 3) Esperas nuestras indicaciones y realizas el pago. El formulario registra tu solicitud de cupo; SPC confirma la inscripción definitiva tras verificar el pago.</div></div>
+      <div class="it"><span class="e">💸</span><div><b>¿Cómo se reserva?</b><br>1) Llenas el formulario y eliges cómo pagar. 2) Te enviamos por correo el monto confirmado y los datos de pago. <span class="offer-only">Si eliges pagar en divisas, te confirmamos si te corresponde la promoción para las primeras 20 inscritas.</span> 3) Realizas el pago siguiendo esas indicaciones. El formulario registra tu solicitud de cupo; SPC confirma la inscripción definitiva tras verificar el pago.</div></div>
       <p class="fin">Cuando estés lista, llena el formulario 👇</p>
     </div>
     <form id="f-navidad">
@@ -428,71 +423,11 @@ footer a{color:#fff;font-weight:600}
         <input type="hidden" name="actividad" value="SPC Navidad">
         <input type="hidden" name="plan" value="Plan completo · 5 días">
         <button class="btn btn-p btn-big" type="submit">Enviar inscripción 🎟️</button>
-        <div class="msg" id="ok-navidad" role="status">¡Listo! Recibimos tu inscripción. Aunque llegue un correo automático, espera nuestra confirmación del monto por WhatsApp antes de pagar. <span class="offer-only">Te avisaremos si te corresponde la promoción de temporada. </span>Tu solicitud de cupo ya está registrada; la inscripción definitiva se confirma tras verificar el pago. ✨</div>
+        <div class="msg" id="ok-navidad" role="status">¡Listo! Recibimos tu solicitud. Revisa tu correo (también la carpeta de spam): te enviaremos el monto confirmado y los datos de pago. <span class="offer-only">Te avisaremos si te corresponde la promoción de temporada. </span>Tu inscripción definitiva se confirma tras verificar el pago. ✨</div>
         <p class="after-submit" id="nav-whatsapp"><a href="https://wa.me/584122192602?text=Hola%2C%20ya%20complet%C3%A9%20la%20inscripci%C3%B3n%20de%20SPC%20Navidad.%20%C2%BFMe%20confirman%20el%20monto%20antes%20de%20pagar%3F" target="_blank" rel="noopener">Avísanos por WhatsApp que ya te inscribiste 💬</a></p>
       </form>
   </div>
 
-  <div class="panel" id="p-glitter">
-    <div class="resumen">
-      <h3>Glitter Party ✨ · Taller de Modo SPC</h3>
-      <div class="rgrid">
-        <div>📅 <b>Viernes 27 de noviembre</b></div>
-        <div>🕑 <b>5:30 a 7:00 pm</b></div>
-        <div>📍 <b>Hermandad Gallega de Caracas</b></div>
-      </div>
-      <p class="gprice">Pago en Bs (tasa BCV): socias <b>$30</b> · no socias <b>$35</b><br>🪙 Promo Binance: socias <b>$25</b> · no socias <b>$30</b></p>
-    </div>
-          <div class="info">
-        <h4>Antes de inscribirte, lee esto 💖</h4>
-
-        <div class="it"><span class="e">✨</span><div><b>¿Qué es Glitter Party?</b><br>Es el primer taller de <b>Modo SPC</b>, la parte de <b>Solo Para Chicas</b> que vive todo el año. Así las amigas del plan vacacional siguen juntas, con presencia y actividades también fuera de las vacaciones, y la magia de SPC no se acaba.</div></div>
-
-        <div class="it"><span class="e">🎨</span><div><b>¿Qué vamos a hacer?</b><br>Un taller creativo lleno de brillo, color y mucha amistad. Cada niña decora una <b>pieza sorpresa con muchísimo brillo</b>, se la lleva a casa y la pasa súper entre amigas, como solo lo hacemos en SPC.</div></div>
-
-        <div class="it"><span class="e">👯‍♀️</span><div><b>Ven con tu mejor amiga</b><br>Pueden venir niñas, adolescentes y mamis, <b>a partir de 4 años</b>. Invita a tu mejor amiga, a tus primas y a tus compañeras, que cada una se inscribe con su formulario. 💜</div></div>
-
-        <div class="it"><span class="e">🏛️</span><div><b>¿Dónde es? La Hermandad Gallega de Caracas</b><br>Es el club donde hacemos todos nuestros planes vacacionales. El taller es el <b>viernes 27 de noviembre, de 5:30 a 7:00 pm</b>.</div></div>
-
-        <div class="it"><span class="e">🎟️</span><div><b>Socias y no socias son bienvenidas</b><br>Pueden venir las <b>socias</b> de la Hermandad Gallega y también las que <b>no son socias</b>. La diferencia está en el precio y en el ingreso al club (te lo explicamos aquí abajo).</div></div>
-
-        <div class="it warn"><span class="e">⏰</span><div><b>Si no eres socia: llega con 30 minutos de anticipación</b><br>Por el control de acceso al club, las familias no socias deben llegar <b>al menos 30 minutos antes</b> (a las 5:00 pm) para ingresar con calma y que el taller empiece puntual.</div></div>
-
-        <div class="it warn"><span class="e">🪪</span><div><b>Datos para el ingreso (no socias)</b><br>Cada niña puede entrar con <b>hasta 2 representantes</b>. Al elegir <i>"No soy socia"</i> en el formulario, te pediremos el <b>nombre y la cédula</b> de quienes van a ingresar, para dejarlos registrados en la puerta del club. Si llegan en vehículo, también se usan estos datos para el acceso.</div></div>
-
-        <div class="it"><span class="e">💸</span><div><b>¿Cómo se paga?</b><br>Al inscribirte te llega un <b>correo con los datos de pago</b> (pago móvil en Bs a tasa BCV o Binance con promo). Envías el comprobante respondiendo ese correo y el cupo queda reservado. <b>Los cupos son limitados.</b></div></div>
-
-        <p class="fin">Cuando estés lista, llena el formulario 👇</p>
-      </div>
-    <form id="f-glitter">
-        <div class="row">
-          <div><label>Nombre de la niña</label><input name="nina" required></div>
-          <div><label>Edad</label><input name="edad" type="number" min="3" max="16" required></div>
-        </div>
-        <div class="row">
-          <div><label>Representante</label><input name="representante" required></div>
-          <div><label>WhatsApp</label><input name="telefono" type="tel" required></div>
-        </div>
-        <div><label>Correo</label><input name="correo" type="email" required></div>
-        <div class="row">
-          <div><label>¿Es socia de la Hermandad Gallega?</label>
-            <select name="socios" class="socio-sel" required><option value="">Selecciona…</option><option>Sí</option><option>No</option></select></div>
-          <div class="socio-num" style="display:none"><label>N° de socio</label><input name="numSocio"></div>
-        </div>
-        <div><label>Forma de pago</label>
-          <select name="pago" required><option value="">Selecciona…</option><option>Bs - Pago móvil (tasa BCV)</option><option>Binance (promo)</option></select></div>
-        <div class="ingreso" style="display:none;background:#fff0fa;border-radius:16px;padding:14px">
-          <label>Si no son socias: datos para el ingreso (máximo 3 personas por inscripción)</label>
-          <div class="row" style="margin-top:8px"><input name="ing1n" data-req placeholder="Nombre y apellido 1"><input name="ing1c" data-req placeholder="Cédula 1"></div>
-          <div class="row" style="margin-top:8px"><input name="ing2n" placeholder="Nombre y apellido 2 (opcional)"><input name="ing2c" placeholder="Cédula 2"></div>
-          <div class="row" style="margin-top:8px"><input name="ing3n" placeholder="Nombre y apellido 3 (opcional)"><input name="ing3c" placeholder="Cédula 3"></div>
-        </div>
-        <div><label>Alergias o algo que debamos saber (opcional)</label><input name="alergias"></div>
-        <input type="hidden" name="actividad" value="Modo SPC - Glitter Party">
-        <button class="btn btn-p" type="submit">¡Reservar mi cupo! 💖</button>
-        <div class="msg" id="ok-glitter">¡Listo! Recibimos tu inscripción. Revisa tu correo (y la carpeta de spam): te enviamos toda la información y los datos de pago. ✨</div>
-      </form>
-  </div>
 </div></section>
 
 
@@ -507,29 +442,6 @@ footer a{color:#fff;font-weight:600}
     <div class="center"><video src="img/modo-spc.mp4" poster="img/modo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" style="width:100%;max-width:300px;border-radius:28px;box-shadow:0 18px 40px rgba(138,2,40,.35)"></video></div>
   </div>
 
-  <div class="center" style="margin-top:34px"><img src="img/glitter-1.jpg" alt="Glitter Party - Taller creativo, viernes 27 de noviembre, Hermandad Gallega de Caracas" style="max-width:460px;width:100%;margin:auto;border-radius:28px;box-shadow:0 18px 40px rgba(138,2,40,.25)"></div>
-  <div class="event" id="glitter-info" style="margin-top:28px">
-    <div class="l">
-      <span class="tag" style="align-self:flex-start">Vie 27 de noviembre · Cupos limitados</span>
-      <h3>Glitter Party ✨</h3>
-      <p>Un taller creativo lleno de brillo, color y mucha amistad. Crea, decora y llévate algo hecho por ti.</p>
-    </div>
-    <div class="r">
-      <h3 style="font-size:1.5rem">Datos del taller</h3>
-      <ul>
-        <li>📅 Viernes 27 de noviembre</li>
-        <li>🕑 5:30 a 7:00 pm</li>
-        <li>📍 Hermandad Gallega de Caracas</li>
-        <li>👧 Niñas, adolescentes y mamis · a partir de 4 años</li>
-        <li>💸 Pago en Bs (tasa BCV): socias <b>$30</b> · no socias <b>$35</b></li>
-        <li>🪙 <b>Promo pago con Binance:</b> socias <b>$25</b> · no socias <b>$30</b></li>
-      </ul>
-
-      <div class="nav-cta" style="margin-top:18px"><a class="btn btn-p btn-big" href="#glitter">¡Reservar mi cupo! 🎟️</a></div>
-    </div>
-  </div>
-
-  <div class="center" style="margin-top:28px"><img src="img/glitter-2.jpg" alt="Para todas las edades: niñas, adolescentes y mamis" style="max-width:460px;width:100%;margin:auto;border-radius:28px;box-shadow:0 18px 40px rgba(138,2,40,.2)"></div>
   <h3 class="center" style="margin-top:46px;font-size:1.6rem">Lo que viene en Modo SPC</h3>
   <div class="coming">
     <div>🎨 Más talleres creativos</div>
@@ -685,14 +597,8 @@ document.querySelectorAll('form').forEach(f=>{
     f.querySelectorAll('.socio-num [data-req]').forEach(x=>x.required=si);
   });
 });
-function showTab(t){
-  document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
-}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
-function fromHash(){ if(location.hash==='#glitter') showTab('glitter'); else if(location.hash==='#navidad') showTab('navidad'); }
-window.addEventListener('hashchange',fromHash); fromHash();
-wire('f-navidad','ok-navidad');wire('f-glitter','ok-glitter');wire('f-aviso','ok-aviso');
+if(location.hash==='#glitter') location.replace('#navidad');
+wire('f-navidad','ok-navidad');wire('f-aviso','ok-aviso');
 </script>
 </body>
 </html>
