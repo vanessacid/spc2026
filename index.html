@@ -257,7 +257,7 @@ footer a{color:#fff;font-weight:600}
       </div>
       <div class="prices" aria-label="Precios del plan completo de cinco días"><div class="price-card"><span>Socias</span><strong>130 USD</strong></div><div class="price-card"><span>No socias</span><strong>150 USD</strong></div></div>
       <div class="promo-bf offer-only"><b>✨ Promoción · 100 USD <span class="promo-qualifier">(solo para pago en divisa)</span></b><small>Para las primeras 20 niñas inscritas. Sujeto a disponibilidad; confirmaremos el precio antes de pagar.</small></div>
-      <div class="promo-progress" aria-live="polite"><b class="promo-count">Consultando cupos disponibles…</b><progress class="promo-meter" max="20" value="0" aria-label="Cupos inscritos para SPC Navidad"></progress><small class="promo-update">Contamos formularios recibidos, aunque el pago esté pendiente.</small></div>
+      <div class="promo-progress" aria-live="polite"><b class="promo-count">Consultando lugares de la promoción…</b><progress class="promo-meter" max="20" value="0" aria-label="Inscripciones para la promoción de SPC Navidad"></progress><small class="promo-update">Contamos formularios recibidos, aunque el pago esté pendiente.</small></div>
       <div class="cta">
         <a class="btn btn-w btn-big" href="#navidad">¡Reservar mi cupo! 🎟️</a>
       </div>
@@ -373,7 +373,7 @@ footer a{color:#fff;font-weight:600}
       </div>
       <div class="prices" aria-label="Precios del plan completo de cinco días"><div class="price-card"><span>Socias</span><strong>130 USD</strong></div><div class="price-card"><span>No socias</span><strong>150 USD</strong></div></div>
       <div class="promo-bf offer-only"><b>✨ Promoción · 100 USD <span class="promo-qualifier">(solo para pago en divisa)</span></b><small>Para las primeras 20 niñas inscritas. Espera nuestra confirmación antes de pagar.</small></div>
-      <div class="promo-progress" aria-live="polite"><b class="promo-count">Consultando cupos disponibles…</b><progress class="promo-meter" max="20" value="0" aria-label="Cupos inscritos para SPC Navidad"></progress><small class="promo-update">Contamos formularios recibidos, aunque el pago esté pendiente.</small></div>
+      <div class="promo-progress" aria-live="polite"><b class="promo-count">Consultando lugares de la promoción…</b><progress class="promo-meter" max="20" value="0" aria-label="Inscripciones para la promoción de SPC Navidad"></progress><small class="promo-update">Contamos formularios recibidos, aunque el pago esté pendiente.</small></div>
       <p class="pay-methods"><b>Formas de pago:</b> efectivo en divisas, Binance o Wise; también pago móvil en bolívares a tasa BCV del día. <span class="offer-only">La promoción de 100 USD solo aplica a pagos en divisas.</span></p>
       <p class="small">Precios del plan completo (5 días). Te confirmaremos el monto y los datos de pago después de inscribirte.</p>
     </div>
@@ -510,24 +510,24 @@ footer a{color:#fff;font-weight:600}
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_bztE5zLGf6J1be2aQ_VE2kUibm0wD79rL-YpvqpIvisSKS71ifXNhNucj-HafETH/exec";
-// Los 20 cupos son para toda SPC Navidad. La promoción de 100 USD es solo para pago en divisa.
- let seasonFull=false;
+// El umbral de 20 inscripciones corresponde solo a la promoción; el plan continúa recibiendo solicitudes.
+ let promoFull=false;
 async function updatePromoProgress(){
   try{
     const response=await fetch('promo-status.json?t='+Date.now(),{cache:'no-store'});
     if(!response.ok) throw Error('Sin datos');
     const data=await response.json();
-    if(!Number.isInteger(data.confirmed)||data.confirmed<0||data.confirmed>20||data.limit!==20) throw Error('Datos no válidos');
-    seasonFull=data.confirmed===20;
+    if(!Number.isInteger(data.confirmed)||data.confirmed<0||data.limit!==20) throw Error('Datos no válidos');
+    promoFull=data.confirmed>=20;
     const updated=new Date(data.updated_at);
     const fresh=!Number.isNaN(updated.getTime()) && Date.now()-updated.getTime()<3*60*60*1000;
-    document.querySelectorAll('.promo-count').forEach(el=>el.textContent=seasonFull?'20 de 20 cupos ocupados · inscripciones completas':`${data.confirmed} niñas inscritas · quedan ${20-data.confirmed} de 20 cupos`);
+    document.querySelectorAll('.promo-count').forEach(el=>el.textContent=promoFull?`${data.confirmed} niñas inscritas · promoción de 100 USD completada`:`${data.confirmed} niñas inscritas · quedan ${20-data.confirmed} lugares de la promoción`);
     document.querySelectorAll('.promo-meter').forEach(el=>el.value=data.confirmed);
-    document.querySelectorAll('.promo-update').forEach(el=>el.textContent=seasonFull?'Los cupos de SPC Navidad están completos. Consulta disponibilidad por WhatsApp.':fresh?'Contamos los formularios recibidos, aunque el pago esté pendiente. Te confirmaremos los detalles por WhatsApp.':'Última actualización: '+updated.toLocaleString('es-VE')+'. Confirma disponibilidad por WhatsApp antes de inscribirte.');
+    document.querySelectorAll('.promo-update').forEach(el=>el.textContent=promoFull?'Puedes inscribirte al precio regular. SPC confirmará el monto y la disponibilidad por WhatsApp antes de pagar.':fresh?'Contamos los formularios recibidos, aunque el pago esté pendiente. Te confirmaremos los detalles por WhatsApp.':'Última actualización: '+updated.toLocaleString('es-VE')+'. Confirma disponibilidad por WhatsApp antes de inscribirte.');
     const submit=document.querySelector('#f-navidad button[type="submit"]');
-    submit.disabled=seasonFull;
-    submit.textContent=seasonFull?'Cupos completos · consultar por WhatsApp':'Enviar inscripción 🎟️';
-    if(seasonFull) document.querySelectorAll('.promo-bf').forEach(el=>el.textContent='SPC Navidad tiene sus 20 cupos ocupados. Consulta disponibilidad por WhatsApp.');
+    submit.disabled=false;
+    submit.textContent='Enviar inscripción 🎟️';
+    if(promoFull) document.querySelectorAll('.promo-bf').forEach(el=>el.textContent='La promoción de 100 USD para las primeras 20 inscritas ha terminado. Puedes inscribirte al precio regular; SPC confirmará el monto antes de pagar.');
     updateNavPrice();
   }catch(_){
     document.querySelectorAll('.promo-count').forEach(el=>el.textContent='Consulta los cupos disponibles por WhatsApp');
@@ -542,7 +542,7 @@ function updateNavPrice(){
   const status=document.getElementById('nav-price-selection');
   if(!socio){status.textContent='Selecciona si eres socia para ver el precio del plan completo.';return}
   const regular=socio==='Sí'?130:150;
-  if(seasonFull){status.textContent='Los 20 cupos de SPC Navidad están ocupados. Consulta disponibilidad por WhatsApp.';return}
+  if(promoFull){status.textContent=`Precio regular: ${regular} USD (${socio==='Sí'?'socia':'no socia'}). La promoción de 100 USD para las primeras 20 inscritas terminó. Te confirmaremos el monto antes de pagar.`;return}
    status.textContent=`Precio regular: ${regular} USD (${socio==='Sí'?'socia':'no socia'}). ${pago.includes('Bs -')?'Pago en bolívares a tasa BCV del día.':pago?'Promoción para las primeras 20 niñas inscritas: 100 USD (solo para pago en divisa). Te confirmaremos el monto antes de pagar.':'Selecciona una forma de pago.'}`;
 }
 navForm.elements.socios.addEventListener('change',updateNavPrice);
@@ -556,7 +556,7 @@ function wire(id, okId){
     d.fecha=new Date().toLocaleString('es-VE');
     if(id==='f-navidad'){
       d.precioRegular=d.socios==='Sí'?'130 USD':'150 USD';
-      d.promoBlackFriday=!seasonFull && !d.pago.startsWith('Bs -')?'Solicita evaluación: 100 USD, primeras 20 inscripciones, pago en divisas':'No aplica';
+      d.promoBlackFriday=!promoFull && !d.pago.startsWith('Bs -')?'Solicita evaluación: 100 USD, primeras 20 inscripciones, pago en divisas':'No aplica';
     }
     // Sheets interpreta 0412… como número y borra el cero inicial; la comilla conserva el texto.
     for(const campo of ['telefono','telefono2']) if(d[campo]) d[campo]="'"+d[campo].trim();
@@ -576,8 +576,7 @@ function wire(id, okId){
       button.after(msg);
     }finally{
       button.disabled=false;
-      button.textContent=id==='f-aviso'?'Avísame 💜':id==='f-navidad'?(seasonFull?'Cupos completos · consultar por WhatsApp':'Enviar inscripción 🎟️'):'¡Reservar mi cupo! 🎟️';
-      if(id==='f-navidad' && seasonFull) button.disabled=true;
+      button.textContent=id==='f-aviso'?'Avísame 💜':id==='f-navidad'?'Enviar inscripción 🎟️':'¡Reservar mi cupo! 🎟️';
     }
   });
 }
